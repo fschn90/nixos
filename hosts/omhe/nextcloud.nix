@@ -8,7 +8,6 @@
     database.createLocally = true;
     config = {
       dbtype = "pgsql"; # nextcloud is not optimised for sqlite thus pgsql
-      adminpassFile = config.sops.secrets."Nextcloud/admin/Password".path;
     };
     configureRedis = true; # for caching
     maxUploadSize = "50G"; # bigger file size for eg movies
@@ -31,13 +30,6 @@
       log_type_audit = "file";
       logfile_audit = "/tank/Nextcloud/data/audit.log";
     };
-  };
-
-  # secret depoloyment for nextcloud admin password
-  sops.secrets."Nextcloud/admin/Password" = {
-    mode = "0400";
-    path = "/tank/Nextcloud/Admin-Password";
-    owner = "nextcloud";
   };
 
   # reverse proxies for nextcloud and onlyoffice documentserver
