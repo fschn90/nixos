@@ -79,27 +79,6 @@
   programs.fish.enable = true;
   users.defaultUserShell = pkgs.fish;
 
-  services.tailscaleAuth = {
-    enable = true;
-    user = "nginx";
-    group = "nginx";
-  };
-
-  services.nginx = {
-    enable = true;
-
-    tailscaleAuth = {
-      enable = true;
-      # list every vhost that should require tailscale login
-      virtualHosts = [ "paperless.fschn.org" "immich.fschn.org" ];
-      # optional but recommended: reject users from shared-in nodes / other tailnets
-      expectedTailnet = "tail9e2438.ts.net";
-    };
-
-  };
-
-  services.tailscale.useRoutingFeatures = "server";
-
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #
