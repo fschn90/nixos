@@ -53,7 +53,7 @@
       forceSSL = true;
       useACMEHost = "fschn.org";
       locations."/" = {
-        proxyPass = "http://localhost:${toString config.services.bazarr.listenPort}";
+        proxyPass = "http://localhost:${toString config.services.bazarr.settings.general.port}";
         proxyWebsockets = true;
       };
     };
