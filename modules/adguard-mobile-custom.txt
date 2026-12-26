@@ -1,14 +1,14 @@
-! ===== Block news / time-wasters (all clients) =====
-||orf.at^$important
+! ===== Block news / time-wasters (tailnet clients only) =====
+||orf.at^$important,client=100.64.0.0/10|fd7a:115c:a1e0::/48
 @@||audioapi.orf.at^$important
 @@||oe1.orf.at^$important
 @@||appmeta.orf.at^$important
 @@||collector.orf.at^$important
-||theguardian.com^$important
-||zeit.de^$important
-||derstandard.at^$important
-||ft.com^$important
-||9gag.com^$important
+||theguardian.com^$important,client=100.64.0.0/10|fd7a:115c:a1e0::/48
+||zeit.de^$important,client=100.64.0.0/10|fd7a:115c:a1e0::/48
+||derstandard.at^$important,client=100.64.0.0/10|fd7a:115c:a1e0::/48
+||ft.com^$important,client=100.64.0.0/10|fd7a:115c:a1e0::/48
+||9gag.com^$important,client=100.64.0.0/10|fd7a:115c:a1e0::/48
 
 ! ===== Specific clients only =====
 ||social^$important,client=100.102.59.40|100.122.4.51
