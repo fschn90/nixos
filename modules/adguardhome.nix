@@ -6,7 +6,8 @@ let
   # config.tailnet.<host> -> string
   tailnetIp = host: toString config.tailnet.${host};
 
-  guiAddress = tailnetIp "helio";
+  # guiAddress = tailnetIp "helio";
+  guiAddress = "0.0.0.0";
   guiPort = 3000;
 
   # ---------------------------------------------------------------------------
