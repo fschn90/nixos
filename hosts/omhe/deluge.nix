@@ -68,7 +68,7 @@
       Type = "oneshot";
       RemainAfterExit = true;
       ExecStart = with pkgs; writers.writeBash "wg-up" ''
-        see -e
+        set -e
         ${iproute2}/bin/ip link add wg0 type wireguard
         ${iproute2}/bin/ip link set wg0 netns wg
         ${iproute2}/bin/ip -n wg address add $(cat ${toString config.sops.secrets."Deluge/vpn-ip4addr-cidr".path}) dev wg0
@@ -93,6 +93,13 @@
   systemd.services.deluged.bindsTo = [ "netns@wg.service" ];
   systemd.services.deluged.requires = [ "network-online.target" "wg.service" ];
   systemd.services.deluged.serviceConfig.NetworkNamespacePath = [ "/var/run/netns/wg" ];
+
+  # dns lookups ounly though tunnel
+  systemd.services.deluged.after = [ "nscd.service" ];
+  systemd.services.deluged.serviceConfig = {
+    BindReadOnlyPaths = [ "${pkgs.writeText "vpn-resolv.conf" "nameserver 9.9.9.9\n"}:/etc/resolv.conf" ];
+    InaccessiblePaths = [ "/run/nscd" ];
+  };
 
   # allowing delugeweb to access deluged in network namespace, a socket is necesarry 
   systemd.sockets."proxy-to-deluged" = {
