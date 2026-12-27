@@ -29,6 +29,7 @@
       ./postgresql.nix
       ./arr.nix
       # ../../modules/agent-herd.nix
+      ../../modules/flacora.nix
     ];
 
   # services.agentHerd = {
