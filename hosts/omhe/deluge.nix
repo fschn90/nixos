@@ -97,7 +97,7 @@
   # dns lookups ounly though tunnel
   systemd.services.deluged.after = [ "nscd.service" ];
   systemd.services.deluged.serviceConfig = {
-    BindReadOnlyPaths = [ "${pkgs.writeText "vpn-resolv.conf" "nameserver 9.9.9.9\n"}:/etc/resolv.conf" ];
+    BindReadOnlyPaths = [ "${pkgs.writeText "vpn-resolv.conf" "nameserver 10.2.0.1\n"}:/etc/resolv.conf" ];
     InaccessiblePaths = [ "/run/nscd" ];
   };
 

@@ -13,7 +13,7 @@ let
 
   # DNS server used by Flacora, reached through the tunnel. Use your VPN
   # provider's DNS server here if it has one.
-  vpnDns = "9.9.9.9";
+  vpnDns = "10.2.0.1";
   vpnResolvConf = pkgs.writeText "flacora-resolv.conf" "nameserver ${vpnDns}\n";
 
   # Upstream release, run inside an FHS environment so that the helper binaries
